@@ -1,0 +1,352 @@
+Question 1
+a. Definition of Dart
+Dart is a general-purpose, object-oriented programming language developed by Google. It is statically typed (with optional type inference), supports both compiled and interpreted execution, and is designed to build fast applications across multiple platforms — mobile, web, desktop, and server.
+Its primary purpose is to serve as the language powering the Flutter framework, enabling developers to write a single codebase that runs natively on Android, iOS, web, and desktop.
+
+b. Brief History of Dart
+When it was introduced:
+Dart was first unveiled at the GOTO Conference in October 2011 by Lars Bak and Kasper Lund at Google. Version 1.0 was officially released in November 2013.
+Why it was created:
+Google created Dart to address the limitations of JavaScript in large-scale web development. JavaScript lacked strong typing, had performance bottlenecks, and was difficult to scale for enterprise applications. Dart was designed to be:
+
+Faster and more predictable in performance
+Easier to structure for large teams
+More maintainable with strong typing and clear syntax
+
+Current Relevance:
+Dart today is primarily known as the backbone of Flutter, Google's cross-platform UI toolkit. Since Flutter's explosion in popularity (2018–present), Dart has surged in relevance. It supports:
+
+Mobile app development (Android & iOS)
+Web applications (compiled to JavaScript)
+Desktop applications (Windows, macOS, Linux)
+Backend/server-side development
+
+
+Question 2: Features of Dart
+Object-Oriented Programming (OOP)
+Dart is fully object-oriented — everything is an object, including numbers and functions. It supports classes, inheritance, encapsulation, and polymorphism.
+dartclass Animal {
+  String name;
+
+  Animal(this.name);
+
+  void speak() {
+    print('$name makes a sound.');
+  }
+}
+
+class Dog extends Animal {
+  Dog(String name) : super(name);
+
+  @override
+  void speak() {
+    print('$name says: Woof!');
+  }
+}
+
+void main() {
+  Dog dog = Dog('Rex');
+  dog.speak(); // Rex says: Woof!
+}
+
+Type Inference
+Dart can automatically infer the data type of a variable from its assigned value using the var keyword, so you don't always need to explicitly declare the type.
+dartvoid main() {
+  var age = 25;        // Dart infers this as int
+  var name = "Alice";  // Dart infers this as String
+
+  print(age.runtimeType);   // int
+  print(name.runtimeType);  // String
+}
+
+Just-In-Time (JIT) vs Ahead-Of-Time (AOT) Compilation
+FeatureJITAOTWhen compiledAt runtimeBefore executionUsed inDevelopment (Flutter debug mode)Production buildsBenefitFast reload (hot reload)Fast startup, better performanceDrawbackSlower initial startupSlower build time
+dart// The same Dart code benefits from JIT during development
+// and is compiled AOT for release — no code change needed.
+
+void main() {
+  print("Hello, Dart!");
+}
+// During: flutter run       → JIT (fast hot reload)
+// During: flutter build apk → AOT (fast performance)
+
+Asynchronous Programming
+Dart uses async, await, and Future to handle operations that take time (e.g., network calls, file I/O) without blocking the program.
+dartFuture<String> fetchData() async {
+  await Future.delayed(Duration(seconds: 2)); // Simulates a delay
+  return "Data loaded!";
+}
+
+void main() async {
+  print("Fetching...");
+  String result = await fetchData();
+  print(result); // Data loaded! (after 2 seconds)
+}
+
+Question 3
+The Dart SDK
+The Dart SDK (Software Development Kit) is a collection of tools, libraries, and resources needed to develop Dart applications. It includes:
+
+dart CLI tool — runs, compiles, and tests Dart programs
+Core Libraries — built-in libraries like dart:core, dart:async, dart:math, dart:io
+Pub package manager — manages third-party packages from pub.dev
+Dart Analyzer — checks code for errors and warnings
+Dartfmt — auto-formats Dart code
+
+The SDK is the foundation upon which Flutter is also built.
+
+The main() Function
+The main() function is the entry point of every Dart program. When a Dart application is executed, the runtime looks specifically for main() and begins execution from there. Without it, the program cannot run.
+dartvoid main() {
+  print("Program starts here.");
+}
+Every Dart application must have one and only one main() function.
+
+What is void?
+void is a return type keyword that means a function does not return any value. When you declare a function as void, it performs an action but hands nothing back to the caller.
+dartvoid greet(String name) {
+  print("Hello, $name!"); // Does something, returns nothing
+}
+
+void main() {
+  greet("Tomi"); // Hello, Tomi!
+}
+Contrast this with a function that returns a value:
+dartint add(int a, int b) {
+  return a + b; // Returns an int
+}
+
+Question 7: Data Types with Examples
+String
+A String is a sequence of characters (text) enclosed in single or double quotes.
+dartvoid main() {
+  String firstName = "Tomi";
+  String lastName = 'Adebayo';
+  String fullName = "$firstName $lastName"; // Interpolation
+
+  print(fullName);           // Tomi Adebayo
+  print(fullName.length);    // 12
+  print(fullName.toUpperCase()); // TOMI ADEBAYO
+}
+
+Boolean
+A bool stores only two possible values: true or false. Used in conditions and logic.
+dartvoid main() {
+  bool isLoggedIn = true;
+  bool hasPermission = false;
+
+  if (isLoggedIn && !hasPermission) {
+    print("Logged in but access denied.");
+  }
+  // Output: Logged in but access denied.
+}
+
+Map
+A Map is a collection of key-value pairs, similar to a dictionary. Keys must be unique.
+dartvoid main() {
+  Map<String, dynamic> student = {
+    'name': 'Tomi',
+    'age': 21,
+    'isEnrolled': true,
+  };
+
+  print(student['name']); // Tomi
+  print(student['age']);  // 21
+
+  student['grade'] = 'A'; // Adding a new key
+  print(student);
+}
+
+dynamic
+dynamic is a special type that can hold any type of value and can change type at runtime. Type checking is deferred to runtime rather than compile time.
+dartvoid main() {
+  dynamic value = 42;
+  print(value); // 42
+
+  value = "Now a String";
+  print(value); // Now a String
+
+  value = true;
+  print(value); // true
+}
+
+Question 8: var vs dynamic | final vs const
+var vs dynamic
+FeaturevardynamicType inferred?Yes, at compile timeNo, resolved at runtimeCan change type?❌ No✅ YesType-safe?✅ Yes❌ No (risk of runtime errors)
+dartvoid main() {
+  // var — type is locked after first assignment
+  var name = "Tomi";
+  // name = 100; ❌ ERROR: Can't assign int to String
+
+  // dynamic — type can change freely
+  dynamic value = "Hello";
+  value = 100;   // ✅ No error
+  value = true;  // ✅ Still fine
+  print(value);  // true
+}
+
+final vs const
+FeaturefinalconstAssigned once?✅ Yes✅ YesValue known when?At runtimeAt compile timeCan use functions?✅ Yes (e.g., DateTime.now())❌ NoMemoryInstance-levelCanonicalized/shared
+dartvoid main() {
+  // final — value set once at runtime
+  final currentTime = DateTime.now();
+  print(currentTime); // Prints the actual current time
+
+  // const — value must be known at compile time
+  const double pi = 3.14159;
+  print(pi); // 3.14159
+
+  // const pi = DateTime.now(); ❌ ERROR — not a compile-time constant
+}
+
+PART B: CODE ANALYSIS
+Question 9
+dartvoid main() {
+  var name = "Tomi";
+  dynamic value = 10;
+  value = "Now String";
+  print(name.runtimeType);
+  print(value.runtimeType);
+}
+Output:
+String
+String
+Explanation:
+
+var name = "Tomi" — Dart infers the type as String at compile time. name.runtimeType confirms it is String.
+dynamic value = 10 — value is initially an int, but because it is dynamic, it can be reassigned.
+value = "Now String" — the value is now reassigned to a String. Because dynamic defers type checking to runtime, this is allowed. By the time print(value.runtimeType) runs, value holds a String, so runtimeType returns String.
+
+
+Question 10
+dartvoid main() {
+  final time = DateTime.now();
+  const pi = 3.14;
+  print(time);
+  print(pi);
+}
+Why final works with DateTime.now()
+final only requires that a variable is assigned once. Its value is determined at runtime — meaning when the program is actually executing. DateTime.now() is a function call that produces a value the moment the line runs, and that is perfectly valid for final. The variable time gets its value when execution reaches that line and never changes after.
+Why const cannot be used with DateTime.now()
+const requires its value to be a compile-time constant — meaning the value must be fully known before the program even starts running. DateTime.now() returns the current time at the moment of execution, which is something that cannot possibly be known at compile time (it changes every millisecond). Therefore:
+dartconst time = DateTime.now(); // ❌ COMPILE ERROR
+// "DateTime.now()" is not a constant expression
+The rule is simple: const is for values fixed forever (like 3.14), final is for values fixed once at runtime (like the current time).
+
+PART C: PRACTICAL CODING
+Question 12: Personal Profile Program
+dartvoid main() {
+  // Declare individual variables
+  String name = "Tomi Adebayo";
+  int age = 21;
+  double height = 5.9;
+  bool isStudent = true;
+
+  // Store in a Map
+  Map<String, dynamic> profile = {
+    'name': name,
+    'age': age,
+    'height': height,
+    'isStudent': isStudent,
+  };
+
+  // Print formatted sentence using string interpolation
+  print("My name is ${profile['name']}.");
+  print("I am ${profile['age']} years old.");
+  print("My height is ${profile['height']} feet.");
+  print("Student status: ${profile['isStudent'] ? 'Currently a student' : 'Not a student'}.");
+}
+Output:
+My name is Tomi Adebayo.
+I am 21 years old.
+My height is 5.9 feet.
+Student status: Currently a student.
+
+Question 16: Map Manipulation
+dartvoid main() {
+  // Step 1: Create the student Map
+  Map<String, dynamic> student = {
+    'name': 'Tomi',
+    'age': 21,
+    'course': 'Computer Science',
+  };
+
+  // Step 2: Add a new key-value pair
+  student['grade'] = 'A';
+
+  // Step 3: Update an existing value
+  student['age'] = 22; // Birthday happened!
+
+  // Step 4: Print all keys and values
+  print("=== Student Record ===");
+  student.forEach((key, value) {
+    print("$key: $value");
+  });
+}
+Output:
+=== Student Record ===
+name: Tomi
+age: 22
+course: Computer Science
+grade: A
+
+Question 19: Mini User Registration System
+dartvoid main() {
+  // final — values that should not change after registration
+  final String username = "tomi_dev";
+  final String email = "tomi@example.com";
+  final DateTime registeredAt = DateTime.now();
+
+  // dynamic — flexible fields that may vary in type or be updated
+  dynamic profilePicture = null; // Could later be a URL string
+  dynamic accountLevel = 1;      // Could later be a String like "Gold"
+
+  // Regular typed variables
+  String fullName = "Tomi Adebayo";
+  int age = 21;
+  bool isVerified = false;
+
+  // Store all user data in a Map
+  Map<String, dynamic> userProfile = {
+    'username': username,
+    'email': email,
+    'fullName': fullName,
+    'age': age,
+    'isVerified': isVerified,
+    'profilePicture': profilePicture,
+    'accountLevel': accountLevel,
+    'registeredAt': registeredAt,
+  };
+
+  // Simulate updating flexible fields
+  userProfile['profilePicture'] = "https://cdn.example.com/tomi.jpg";
+  userProfile['accountLevel'] = "Silver"; // Changed from int to String — dynamic allows this
+  userProfile['isVerified'] = true;
+
+  // Print user summary
+  print("=============================");
+  print("   USER REGISTRATION SUMMARY ");
+  print("=============================");
+  print("Username     : ${userProfile['username']}");
+  print("Full Name    : ${userProfile['fullName']}");
+  print("Email        : ${userProfile['email']}");
+  print("Age          : ${userProfile['age']}");
+  print("Verified     : ${userProfile['isVerified']}");
+  print("Account Level: ${userProfile['accountLevel']}");
+  print("Profile Pic  : ${userProfile['profilePicture']}");
+  print("Registered At: ${userProfile['registeredAt']}");
+  print("=============================");
+}
+Output:
+=============================
+   USER REGISTRATION SUMMARY
+=============================
+Username     : tomi_dev
+Full Name    : Tomi Adebayo
+Email        : tomi@example.com
+Age          : 21
+Verified     : true
+Account Level: Silver
+Profile Pic  : https://cdn.example.com/tomi.jpg
+Registered At: 2026-04-09 14:35:22.123456
+=============================
